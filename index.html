@@ -3,33 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TCG</title>
-  <meta name="claude:search" content="Jeu de cartes à collectionner jouable contre l'ordinateur. Le joueur pose des créatures et lance des sorts avec son énergie, puis attaque les créatures et le héros adverse. Plateau sombre avec des cartes colorées selon leur élément et leur rareté. Jeu de cartes en duel au tour par tour.">
-  <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/game.css">
+  <title>Cartothèque</title>
+  <meta name="claude:search" content="Jeu de collection de cartes : on ouvre des paquets de cinq cartes révélées une par une, on complète sa collection par rareté et par catégorie, on vend et achète au marché et on échange avec les autres joueurs. Classement des plus grands collectionneurs et profil avec vitrine. Interface sombre prune et corail, façon jeu mobile de cartes à collectionner et booster.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div id="app">
-    <div class="hero-bar">
-      <div class="hero" id="hero-ai">🤖 Adversaire <span class="hp" id="hp-ai"></span></div>
-      <span class="stat">Énergie <span class="energy" id="en-ai"></span></span>
-      <span class="stat">Deck <span id="deck-ai"></span></span>
+  <header id="top">
+    <button id="logo" class="logo" aria-label="Paquets"><span>C</span>artothèque</button>
+    <div class="top-right">
+      <span class="coins" id="coins" title="Éclats"><i></i><b id="coin-n">0</b></span>
+      <claude-share></claude-share>
+      <button id="me-btn" class="me-btn" aria-label="Mon profil"><img id="me-av" alt=""></button>
     </div>
-    <div class="hand opponent" id="hand-ai"></div>
-    <div class="board" id="board-ai"></div>
-    <div class="board" id="board-me"></div>
-    <div class="hand player" id="hand-me"></div>
-    <div class="hero-bar">
-      <div class="hero" id="hero-me">🧙 Toi <span class="hp" id="hp-me"></span></div>
-      <span class="stat">Énergie <span class="energy" id="en-me"></span></span>
-      <span class="stat">Deck <span id="deck-me"></span></span>
-      <div id="log" class="spacer"></div>
-      <button id="end-turn">Fin du tour</button>
-    </div>
+  </header>
+
+  <main>
+    <section id="v-paquets" class="view">
+      <div class="pack-stage">
+        <h1>Ouvrir un paquet</h1>
+        <p class="sub" id="pack-sub"></p>
+        <button class="pack" id="pack" aria-label="Ouvrir un paquet">
+          <span class="pack-crimp"></span>
+          <span class="pack-face">
+            <span class="pack-mono">C</span>
+            <span class="pack-name">Cartothèque</span>
+            <span class="pack-count" id="pack-cpp"></span>
+          </span>
+          <span class="pack-crimp bottom"></span>
+        </button>
+        <div class="pack-actions">
+          <button class="btn primary big" id="open-free">Ouvrir</button>
+          <button class="btn ghost" id="open-buy"></button>
+        </div>
+        <div class="pack-meter"><b id="packs-n"></b><span id="packs-timer"></span></div>
+      </div>
+      <div class="odds" id="odds"></div>
+    </section>
+
+    <section id="v-collection" class="view">
+      <div class="head-row">
+        <h1>Collection</h1>
+        <div class="progress"><span id="col-prog"></span><div class="bar"><i id="col-bar"></i></div></div>
+      </div>
+      <div class="filters">
+        <input id="col-q" type="search" placeholder="Rechercher une carte ou une catégorie">
+        <select id="col-cat"></select>
+        <select id="col-sort">
+          <option value="rar">Rareté</option>
+          <option value="name">Nom</option>
+          <option value="qty">Quantité</option>
+          <option value="pui">Puissance</option>
+        </select>
+      </div>
+      <div class="chips" id="col-rar"></div>
+      <label class="toggle"><input type="checkbox" id="col-missing"> Afficher les cartes manquantes</label>
+      <div class="grid" id="col-grid"></div>
+    </section>
+
+    <section id="v-marche" class="view">
+      <div class="head-row"><h1>Marché</h1></div>
+      <p class="sub">Achète des cartes aux autres joueurs ou mets les tiennes en vente.</p>
+      <div class="tabs" id="mk-tabs">
+        <button data-t="browse" class="on">Parcourir</button>
+        <button data-t="mine">Mes ventes</button>
+      </div>
+      <div class="filters" id="mk-filters">
+        <input id="mk-q" type="search" placeholder="Rechercher une carte">
+        <select id="mk-sort">
+          <option value="new">Récemment listées</option>
+          <option value="cheap">Prix croissant</option>
+          <option value="dear">Prix décroissant</option>
+        </select>
+      </div>
+      <div class="grid" id="mk-grid"></div>
+    </section>
+
+    <section id="v-echanges" class="view">
+      <div class="head-row"><h1>Échanges</h1><button class="btn primary" id="tr-new">Proposer un échange</button></div>
+      <div class="tabs" id="tr-tabs">
+        <button data-t="in" class="on">Reçues</button>
+        <button data-t="out">Envoyées</button>
+        <button data-t="hist">Historique</button>
+      </div>
+      <div id="tr-list" class="list"></div>
+    </section>
+
+    <section id="v-joueurs" class="view">
+      <div class="head-row"><h1>Classement</h1></div>
+      <div class="tabs" id="lb-tabs">
+        <button data-t="total" class="on">Cartes au total</button>
+        <button data-t="unique">Cartes différentes</button>
+        <button data-t="score">Score</button>
+      </div>
+      <div id="lb-list" class="list"></div>
+    </section>
+
+    <section id="v-profil" class="view"></section>
+  </main>
+
+  <nav id="nav">
+    <a href="#paquets" data-v="paquets"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 7h14M5 17h14"/></svg>Paquets</a>
+    <a href="#collection" data-v="collection"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="10" rx="1.5"/><rect x="14" y="4" width="7" height="10" rx="1.5"/><path d="M3 19h18"/></svg>Collection</a>
+    <a href="#marche" data-v="marche"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1.5 11h-13z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg>Marché</a>
+    <a href="#echanges" data-v="echanges"><svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Échanges<i class="dot" id="tr-dot"></i></a>
+    <a href="#joueurs" data-v="joueurs"><svg viewBox="0 0 24 24"><path d="M6 20v-6M12 20V6M18 20v-9"/></svg>Classement</a>
+  </nav>
+
+  <div id="opening" class="opening" hidden>
+    <div class="op-top"><button class="x" id="op-close" aria-label="Fermer">×</button><span id="op-step"></span><span></span></div>
+    <div class="op-stage" id="op-stage"></div>
+    <div class="op-hint" id="op-hint"></div>
+    <div class="op-bar" id="op-bar"></div>
   </div>
-  <div id="overlay"><div class="box"><h1 id="ov-title"></h1><p id="ov-text"></p><button id="ov-btn">Rejouer</button></div></div>
+
+  <div id="modal" class="modal" hidden><div class="sheet" id="sheet"></div></div>
+  <div id="toast" class="toast"></div>
 
   <script src="data/cards.js"></script>
-  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

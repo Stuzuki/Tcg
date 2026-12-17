@@ -1,21 +1,19 @@
-# Tcg
+# Cartothèque
 
-Jeu de cartes à collectionner jouable dans le navigateur (joueur contre IA).
+Jeu de collection de cartes dans le navigateur.
 
-## Jouer
-Ouvre `index.html` dans un navigateur. Aucune installation n'est nécessaire.
+- **Paquets** : 10 paquets gratuits (1 de plus toutes les 30 min) ou achat avec des éclats. Les cartes se retournent une par une.
+- **Collection** : recherche, filtres par rareté et catégorie, favoris, revente, vitrine.
+- **Marché** : vendre et acheter des cartes entre joueurs.
+- **Échanges** : proposer, accepter ou refuser des offres entre joueurs.
+- **Classement** et **profil** avec vitrine de 3 cartes.
 
-- Clique une carte en surbrillance dans ta main pour la jouer.
-- Clique une de tes créatures, puis une cible (créature adverse ou héros adverse) pour attaquer.
-- Les créatures **Gardien** doivent être attaquées en premier.
-- **Fin du tour** passe la main à l'adversaire. Le premier héros à 0 PV perd.
-
-## Mettre tes cartes et ton design
+## Personnaliser
 | Quoi | Fichier |
 |---|---|
-| Cartes (nom, coût, stats, effets, image, nombre d'exemplaires) | `data/cards.js` |
-| Règles (PV du héros, taille de main, énergie max…) | `data/cards.js` (`RULES`) |
-| Couleurs, polices, taille et cadre des cartes | `css/theme.css` |
-| Illustrations | `assets/cards/` |
+| Cartes, catégories, raretés et taux, réglages (prix, paquets…) | `data/cards.js` |
+| Couleurs et polices | haut de `css/style.css` |
+| Illustrations des cartes | `assets/cards/` (puis champ image dans `data/cards.js`) |
 
-La liste des effets et des mots-clés disponibles est en haut de `data/cards.js`.
+Ouvert en local (`index.html`), le jeu fonctionne en mode solo avec une sauvegarde dans le navigateur.
+Ouvert depuis son lien claude.ai, la sauvegarde est en ligne et le marché, les échanges et le classement sont actifs.
