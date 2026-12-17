@@ -1,0 +1,52 @@
+/* =====================================================================
+   THÈME — change ces valeurs pour appliquer ton design.
+   ===================================================================== */
+:root {
+  --bg: #14121c;
+  --bg-board: radial-gradient(ellipse at center, #2a2540 0%, #14121c 75%);
+  --panel: #1f1b2e;
+  --text: #f1ecff;
+  --muted: #9a92b8;
+  --accent: #f5c04a;
+  --danger: #ff5a6a;
+  --heal: #5ee08a;
+  --font-title: "Georgia", serif;
+  --font-body: "Segoe UI", system-ui, sans-serif;
+
+  /* Carte */
+  --card-w: 130px;
+  --card-h: 182px;
+  --card-radius: 10px;
+  --card-border: 3px;
+  --card-bg: #2b2640;
+
+  /* Couleur par élément (ajoute les tiens : .el-NOM) */
+  --el-feu: #e8553a;
+  --el-eau: #3a8de8;
+  --el-terre: #8a6b3a;
+  --el-air: #8fd3e8;
+  --el-ombre: #7a4ab8;
+  --el-lumiere: #f0d36a;
+
+  /* Couleur par rareté */
+  --r-commune: #b8b8b8;
+  --r-rare: #4aa3ff;
+  --r-epique: #b46bff;
+  --r-legendaire: #ffb22e;
+}
+
+.el-feu { --el: var(--el-feu); }
+.el-eau { --el: var(--el-eau); }
+.el-terre { --el: var(--el-terre); }
+.el-air { --el: var(--el-air); }
+.el-ombre { --el: var(--el-ombre); }
+.el-lumiere { --el: var(--el-lumiere); }
+
+.r-commune { --rar: var(--r-commune); }
+.r-rare { --rar: var(--r-rare); }
+.r-epique { --rar: var(--r-epique); }
+.r-legendaire { --rar: var(--r-legendaire); }
+
+/* Pour utiliser un cadre en image : décommente et mets ton fichier
+.card { background-image: url("../assets/frame.png"); background-size: cover; }
+*/

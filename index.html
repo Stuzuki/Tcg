@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TCG</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <div id="app">
+    <div class="hero-bar">
+      <div class="hero" id="hero-ai">🤖 Adversaire <span class="hp" id="hp-ai"></span></div>
+      <span class="stat">Énergie <span class="energy" id="en-ai"></span></span>
+      <span class="stat">Deck <span id="deck-ai"></span></span>
+    </div>
+    <div class="hand opponent" id="hand-ai"></div>
+    <div class="board" id="board-ai"></div>
+    <div class="board" id="board-me"></div>
+    <div class="hand player" id="hand-me"></div>
+    <div class="hero-bar">
+      <div class="hero" id="hero-me">🧙 Toi <span class="hp" id="hp-me"></span></div>
+      <span class="stat">Énergie <span class="energy" id="en-me"></span></span>
+      <span class="stat">Deck <span id="deck-me"></span></span>
+      <div id="log" class="spacer"></div>
+      <button id="end-turn">Fin du tour</button>
+    </div>
+  </div>
+  <div id="overlay"><div class="box"><h1 id="ov-title"></h1><p id="ov-text"></p><button id="ov-btn">Rejouer</button></div></div>
+
+  <script src="data/cards.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
