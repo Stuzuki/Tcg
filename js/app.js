@@ -1,11 +1,11 @@
 {
 // ================= Données des cartes =================
 const S = window.SETTINGS, RAR = window.RARITIES, CATS = window.CATEGORIES;
-const ORDER = ["C", "R", "E", "M", "L"];
+const ORDER = ["C", "U", "R", "E", "L", "M", "S"];
 const rank = (r) => ORDER.indexOf(r);
 const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const hash = (s) => { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
-const RANGE = { C: [1000, 3000], R: [2500, 4600], E: [4200, 6600], M: [6200, 8600], L: [8500, 10000] };
+const RANGE = { C: [1000, 2500], U: [2000, 3500], R: [3000, 4800], E: [4500, 6500], L: [6000, 8000], M: [7800, 9300], S: [9200, 10000] };
 const CARDS = window.CARD_LIST.map(([name, cat, r, desc, image]) => {
   const id = slug(name), h = hash(id), [a, b] = RANGE[r] || RANGE.C;
   return { id, name, cat, r, desc: desc || "", image: image || "", pui: a + (h % (b - a)), res: a + ((h >>> 9) % (b - a)) };
@@ -46,13 +46,14 @@ function art(c) {
   return `<svg viewBox="0 0 100 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="80" fill="${cat.color}"/>${s}<rect y="48" width="100" height="32" fill="#000" opacity=".14"/><text x="50" y="53" text-anchor="middle" font-family="Unbounded, Arial Black, sans-serif" font-weight="800" font-size="${ini.length > 1 ? 30 : 38}" fill="#12091c" opacity=".6">${esc(ini)}</text></svg>`;
 }
 function cardHTML(c, o = {}) {
+  if (o.missing && c.r === "S") c = { ...c, name: "???", desc: "Carte secrète : trouve-la pour la découvrir.", image: "", pui: 0, res: 0, hidden: true };
   const tag = o.tag || "div", q = o.qty || 0;
   const badge = o.isNew ? '<span class="new">Nouveau</span>' : q > 1 ? `<span class="qty">×${q}</span>` : "";
   return `<${tag} class="card r-${c.r}${o.missing ? " missing" : ""}${o.cls ? " " + o.cls : ""}" ${o.attrs || ""} style="--cat:${(CATS[c.cat] || {}).color || "#666"}">
-    <div class="art">${art(c)}<span class="rar">${RAR[c.r].label}</span>${badge}</div>
+    <div class="art">${c.hidden ? '<svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#111"/><text x="50" y="55" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="800" font-size="34" fill="#fff" opacity=".5">?</text></svg>' : art(c)}<span class="rar">${RAR[c.r].label}</span>${badge}</div>
     <div class="body"><div class="nm">${esc(c.name)}</div><div class="cat">${esc((CATS[c.cat] || {}).label || c.cat)}</div>
     <div class="ds">${esc(c.desc)}</div>
-    <div class="st"><span><small>PUI</small>${fmt(c.pui)}</span><span><small>RÉS</small>${fmt(c.res)}</span></div></div>
+    <div class="st"><span><small>PUI</small>${c.hidden ? "?" : fmt(c.pui)}</span><span><small>RÉS</small>${c.hidden ? "?" : fmt(c.res)}</span></div></div>
     ${o.star ? '<span class="star">★</span>' : ""}</${tag}>`;
 }
 const backHTML = () => `<div class="card back"><span>C</span></div>`;
@@ -175,7 +176,7 @@ function tick() {
 setInterval(tick, 1000);
 
 function rollRarity(minRare) {
-  const pool = ORDER.filter((r) => !(minRare && r === "C") && CARDS.some((c) => c.r === r));
+  const pool = ORDER.filter((r) => !(minRare && (r === "C" || r === "U")) && CARDS.some((c) => c.r === r));
   const tot = pool.reduce((a, r) => a + RAR[r].weight, 0);
   let x = Math.random() * tot;
   for (const r of pool) { x -= RAR[r].weight; if (x <= 0) return r; }
@@ -230,7 +231,7 @@ function flip() {
   if (!f.classList.contains("shown")) {
     const p = opPulls[opIdx];
     f.classList.add("shown");
-    $("opening").style.setProperty("--glow", `color-mix(in srgb, var(--r-${p.c.r}) ${p.c.r === "C" ? 25 : 60}%, var(--bg))`);
+    $("opening").style.setProperty("--glow", `color-mix(in srgb, var(--r-${p.c.r}) ${rank(p.c.r) < 2 ? 25 : 60}%, var(--bg))`);
     $("op-hint").textContent = `${RAR[p.c.r].label} · ${p.isNew ? "nouvelle carte !" : `doublon (tu en as ${qty(p.c.id)})`} — touche pour continuer`;
   } else nextCard();
 }
